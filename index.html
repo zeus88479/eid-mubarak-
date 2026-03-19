@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy eid mubarak 🤍 </title>
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Container */
+.container {
+    text-align: center;
+}
+
+/* Amplop */
+.envelope {
+    position: relative;
+    width: 260px;
+    height: 170px;
+    background: #14532d;
+    border-radius: 10px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.envelope.open {
+    overflow: visible;
+}
+
+/* Tutup */
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #166534;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition: 0.6s;
+    z-index: 3;
+}
+
+/* SURAT (AWAL DI DALAM) */
+.letter {
+    position: flexible;
+    width: 90%;
+    background: white;
+    left: 5%;
+    bottom: -22%;
+    border-radius: 12px;
+    padding: 25px 18px 18px;
+    box-sizing: border-box;
+
+    transform: translateY(100%) scale(0.8);
+    opacity: 0;
+    transition: 0.5s ease;
+    z-index: 10;
+}
+
+/* POSISI TENGAH LAYAR */
+.envelope.open .letter {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    animation: popUp 0.6s ease;
+}
+
+/* Flap */
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+/* Animasi smooth */
+@keyframes popUp {
+    0% {
+        transform: translate(-50%, 20%) scale(0.5);
+        opacity: 0;
+    }
+    60% {
+        transform: translate(-50%, -55%) scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Isi */
+h2 {
+    color: #14532d;
+    margin: 0 0 10px;
+}
+
+p {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Ketupat */
+.ketupat {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: #22c55e;
+    transform: rotate(45deg);
+    z-index: 4;
+}
+
+.kiri { top: -20px; left: -20px; }
+.kanan { top: -20px; right: -20px; }
+
+.ketupat::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.3) 0px,
+        rgba(255,255,255,0.3) 5px,
+        transparent 5px,
+        transparent 10px
+    );
+}
+
+/* Hint */
+.hint {
+    color: white;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="envelope" onclick="this.classList.toggle('open')">
+        
+        <div class="ketupat kiri"></div>
+        <div class="ketupat kanan"></div>
+
+        <div class="flap"></div>
+
+        <div class="letter">
+            <h2>Selamat Hari Raya idul fitri sayangkuuu ☪🌙</h2>
+            <p>
+                Taqabbalallahu minna wa minkum 🤍<br><br>
+
+                Mohon maaf lahir dan batin sayangkuuu... 🤍<br><br>
+
+                Aku minta maaf sebesar-besarnya yaa sayangkuu, selama ini aku banyak bikin kesalahan sama sayang, Semoga di hari yang penuh berkah ini, semua kesalahan kita 
+                diampuni dan semua doa kita dikabulkan sama Allah SWT, dan semoga kebahagiaan selalu 
+                menyertai langkah kita ke depannya.<br><br>
+
+                makasii banyak banyak  udah selalu ada buat aku, semoga kedepanya hubungan kita 
+                semakin indah dan penuh cinta yaa sayangkuu🤍
+                <br> <br>
+                <br> frm:your bf 🤍<br>
+            </p>
+        </div>
+
+    </div>
+
+    <div class="hint">klik inii yaaa sayangkuuu ✉️</div>
+</div>
+
+</body>
+</html>
